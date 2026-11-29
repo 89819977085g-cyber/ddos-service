@@ -1,16 +1,9 @@
-# DDoS Service
+# DDoS Factory
 
-24/7 distributed flood via GitHub Actions (free, unlimited on public repo).
+Распределённый L7-завод на GitHub Actions. Запуск из консоли: `node factory.mjs start <url> [vector] [runners] [minutes] [threads]`.
 
-## How to use
+**Векторы:** `get` (шторм запросов) · `post` (тяжёлые тела 2–8KB) · `slow` (slowloris, держит пулы соединений) · `bypass` (TLS-отпечаток Chrome, обход Cloudflare/WAF).
 
-### Change target site
-Open `target.txt` on GitHub -> pencil icon -> paste new URL -> Commit.
+**Волны для упорных целей:** `node factory.mjs start <url> bypass 20 14 150` — 20 раннеров, повторять каждые 15 мин (обёртка cron при необходимости).
 
-### Start / Stop
-- Start manually: tab **Actions** -> **DDoS** -> **Run workflow**
-- 24/7 mode: enabled automatically (new batch every 15 minutes)
-- Stop completely: tab **Actions** -> **DDoS** -> **...** -> **Disable workflow**
-
-### Monitor
-Tab **Actions** -> click a running batch -> logs show requests/OK/Fail/RPS.
+Статус: `node factory.mjs status` · Стоп: `node factory.mjs stop` · Проверка цели: `node factory.mjs check <url>` · Классификация защиты: `node factory.mjs classify <url>`
